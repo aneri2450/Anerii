@@ -1,0 +1,202 @@
+{%- comment -%}
+  Runway Depth Lookbook — Anerii Edition (based on Impact Marvel Runway Depth Lookbook)
+  Add a "Look" block per model photo (tall, transparent or plain background PNG/WebP works best)
+  and pick the products for that look. Drag, swipe, scroll or use arrow keys to change look.
+{%- endcomment -%}
+{%- assign sid = section.id -%}
+{%- assign per = section.settings.products_per_look | default: 2 -%}
+{%- assign has_custom_looks = false -%}
+{%- for block in section.blocks -%}
+  {%- if block.settings.model != blank -%}
+    {%- assign has_custom_looks = true -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet">
+<style>
+#rw-{{ sid }}{--ink:{{ section.settings.ink | default: '#1c231a' }};--mid:#6c6a64;--bg1:{{ section.settings.bg | default: 'linear-gradient(90deg, #faf8f5 0%, #f4ede4 38%, #f8f5ef 62%, #ffffff 100%)' }};--rail:{{ section.settings.rail_bg | default: '#faf8f5' }};position:relative;height:{{ section.settings.height | default: 90 }}svh;min-height:540px;display:grid;grid-template-columns:1fr min(372px,26vw);color:var(--ink);overflow:hidden;border-top:1px solid rgba(28,35,26,0.06)}
+#rw-{{ sid }} *{box-sizing:border-box}
+#rw-{{ sid }} .rw-wide{font-family:Michroma,sans-serif;text-transform:uppercase;font-weight:400}
+#rw-{{ sid }} .rw-stage{position:relative;overflow:hidden;min-width:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:linear-gradient(transparent 60%,rgba(255,255,255,.72) 100%),var(--bg1);cursor:grab}
+#rw-{{ sid }} .rw-stage:active{cursor:grabbing}
+#rw-{{ sid }} .rw-line{position:absolute;inset:0}
+#rw-{{ sid }} .rw-m{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,filter}
+#rw-{{ sid }} .rw-m img{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:none;pointer-events:none;border-radius:16px}
+#rw-{{ sid }} .rw-m:before{content:"";position:absolute;left:8%;right:8%;bottom:-1.6%;height:3.6%;border-radius:50%;background:radial-gradient(closest-side,rgba(28,35,26,.22),transparent)}
+#rw-{{ sid }} .rw-intro{position:absolute;z-index:2;left:clamp(16px,3vw,46px);top:clamp(18px,3vw,36px);width:min(390px,80%);pointer-events:none}
+#rw-{{ sid }} .rw-intro h2{margin:0;font-size:clamp(17px,1.5vw,22px);line-height:1.2;letter-spacing:.16em;color:var(--ink)}
+#rw-{{ sid }} .rw-intro p{margin:14px 0 0;font-size:14px;line-height:1.62;color:var(--mid)}
+#rw-{{ sid }} .rw-tag{position:absolute;z-index:2;left:clamp(16px,3vw,46px);bottom:clamp(18px,3vw,44px)}
+#rw-{{ sid }} .rw-look{display:flex;gap:.5em;font-size:clamp(22px,2vw,29px);line-height:1.3;letter-spacing:.14em;pointer-events:none}
+#rw-{{ sid }} .rw-win{height:1.3em;overflow:hidden}
+#rw-{{ sid }} .rw-roll{display:block;will-change:transform}
+#rw-{{ sid }} .rw-roll b{display:block;font-weight:400;height:1.3em}
+#rw-{{ sid }} .rw-shop{display:inline-block;margin-top:12px;font-size:10px;letter-spacing:.14em;padding-bottom:4px;border-bottom:1px solid currentColor;color:inherit;text-decoration:none}
+#rw-{{ sid }} .rw-rail{position:relative;overflow:hidden;background:var(--rail);min-height:0;border-left:1px solid rgba(28,35,26,0.08)}
+#rw-{{ sid }} .rw-card{position:absolute;left:0;top:0;width:100%;display:flex;flex-direction:column;padding:18px 24px;will-change:transform;background:var(--rail);color:inherit;text-decoration:none}
+#rw-{{ sid }} .rw-card.alt{background:#fff}
+#rw-{{ sid }} .rw-shot{flex:1;min-height:0;display:block}
+#rw-{{ sid }} .rw-shot img{display:block;width:100%;height:100%;object-fit:contain;border-radius:10px}
+#rw-{{ sid }} .rw-meta{display:grid;grid-template-columns:1fr auto;align-items:end;margin-top:10px}
+#rw-{{ sid }} .rw-meta h3{margin:0;font-size:10px;letter-spacing:.12em;line-height:1.35;color:var(--ink)}
+#rw-{{ sid }} .rw-meta span{grid-column:1;margin-top:6px;font-size:13px;color:var(--mid)}
+#rw-{{ sid }} .rw-add{grid-column:2;grid-row:1/3;width:28px;height:28px;position:relative;border:0;background:none;cursor:pointer;transition:transform .2s}
+#rw-{{ sid }} .rw-add:before,#rw-{{ sid }} .rw-add:after{content:"";position:absolute;left:50%;top:50%;width:15px;height:1.5px;margin:-.75px 0 0 -7.5px;background:var(--ink)}
+#rw-{{ sid }} .rw-add:after{transform:rotate(90deg)}
+#rw-{{ sid }} .rw-add:hover{transform:rotate(90deg)}
+#rw-{{ sid }} .rw-add.ok:before{width:9px;transform:rotate(45deg) translate(-2px,3px)}
+#rw-{{ sid }} .rw-add.ok:after{width:16px;transform:rotate(-45deg) translate(1px,1px)}
+#rw-{{ sid }} :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (max-width:820px){
+  #rw-{{ sid }}{grid-template-columns:1fr;grid-template-rows:1fr 190px;height:78svh}
+  #rw-{{ sid }} .rw-intro p{display:none}
+  #rw-{{ sid }} .rw-rail{border-left:0;border-top:1px solid rgba(28,35,26,0.08)}
+  #rw-{{ sid }} .rw-card{width:172px;height:100%;padding:12px}
+  #rw-{{ sid }} .rw-meta h3{letter-spacing:.08em}
+}
+</style>
+
+<section id="rw-{{ sid }}" class="rw" data-per="{{ per }}" data-first="{{ section.settings.first_look | default: 1 }}">
+  <div class="rw-stage" tabindex="0" aria-label="Runway looks. Drag, swipe, scroll or use the arrow keys to change look.">
+    <div class="rw-line">
+      {%- if has_custom_looks -%}
+        {%- for block in section.blocks -%}
+          {%- if block.settings.model != blank -%}
+            <div class="rw-m" data-i="{{ forloop.index0 }}" data-r="{{ block.settings.model.aspect_ratio | default: 0.66 }}" {{ block.shopify_attributes }}>
+              {{ block.settings.model | image_url: width: 1200 | image_tag: loading: 'eager', alt: '', draggable: 'false' }}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- assign fallback_models = "https://cdn.shopify.com/s/files/1/1013/9628/3701/files/aneri007-3.jpg?v=1787815743,https://cdn.shopify.com/s/files/1/1013/9628/3701/files/PUN4247.jpg?v=1787840184,https://cdn.shopify.com/s/files/1/1013/9628/3701/files/aneri-new-floral-3.jpg?v=1787817296,https://cdn.shopify.com/s/files/1/1013/9628/3701/files/aneri008-1.jpg?v=1787815008,https://cdn.shopify.com/s/files/1/1013/9628/3701/files/PUN4197.jpg?v=1787836695,https://cdn.shopify.com/s/files/1/1013/9628/3701/files/aneri002-1.jpg?v=1787818151" | split: "," -%}
+        {%- for img_url in fallback_models -%}
+          <div class="rw-m" data-i="{{ forloop.index0 }}" data-r="0.66">
+            <img src="{{ img_url }}" alt="Anerii Runway Look {{ forloop.index }}" loading="eager" draggable="false" />
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+    <div class="rw-intro">
+      {%- if section.settings.heading != blank -%}<h2 class="rw-wide">{{ section.settings.heading }}</h2>{%- endif -%}
+      {%- if section.settings.text != blank -%}<p>{{ section.settings.text }}</p>{%- endif -%}
+    </div>
+    <div class="rw-tag">
+      <div class="rw-look rw-wide" aria-live="polite"><span>{{ section.settings.look_label | default: 'Look' }}</span><span class="rw-win"><span class="rw-roll"></span></span></div>
+      <a class="rw-shop rw-wide" href="#">{{ section.settings.shop_label | default: 'Shop the look' }}</a>
+    </div>
+  </div>
+  <aside class="rw-rail" aria-label="Pieces in this look">
+    {%- if has_custom_looks -%}
+      {%- for block in section.blocks -%}
+        {%- if block.settings.model != blank -%}
+          {%- for product in block.settings.products limit: per -%}
+            {%- assign v = product.selected_or_first_available_variant -%}
+            <a class="rw-card{% cycle '', ' alt' %}" href="{{ product.url }}" data-look="{{ forloop.parentloop.index0 }}">
+              <span class="rw-shot">{{ product.featured_image | image_url: width: 600 | image_tag: alt: product.title, loading: 'lazy' }}</span>
+              <div class="rw-meta">
+                <h3 class="rw-wide">{{ product.title }}</h3>
+                <span>{{ product.price | money }}</span>
+                {%- if v.available -%}<button type="button" class="rw-add" data-v="{{ v.id }}" aria-label="Add {{ product.title | escape }} to cart"></button>{%- endif -%}
+              </div>
+            </a>
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- else -%}
+      {%- assign fb_titles = "Noor-e-Neel Kurta Set|Noor-e-Neel Backless Short Kurti|Rangrez Co-ord Set|Rangrez Short Top|Gulnaaz Kurta Set|Gulnaaz Short Kurti|Noor-e-Neel Cord Set|Noor-e-Neel Kurta Set|Rangrez Kurta Set|Rangrez Co-ord Set|Gulnaaz Cord Set|Gulnaaz Kurta Set" | split: "|" -%}
+      {%- assign fb_prices = "Rs. 1,599.00|Rs. 999.00|Rs. 1,399.00|Rs. 799.00|Rs. 1,450.00|Rs. 999.00|Rs. 1,450.00|Rs. 1,599.00|Rs. 1,499.00|Rs. 1,399.00|Rs. 1,299.00|Rs. 1,450.00" | split: "|" -%}
+      {%- assign fb_urls = "/products/noor-e-neel-kurta-set|/products/noor-e-neel-backless-short-kurti|/products/rani-printed-cord-set|/products/coral-pink-v-neck-top|/products/gulnaaz-kurta-set|/products/gulnaaz-short-kurti|/products/noor-e-neel-cord-set|/products/noor-e-neel-kurta-set|/products/rani-printed-kurta-set|/products/rani-printed-cord-set|/products/gulnaaz-cord-set|/products/gulnaaz-kurta-set" | split: "|" -%}
+      {%- assign fb_imgs = "https://cdn.shopify.com/s/files/1/1013/9628/3701/files/aneri007-1.jpg?v=1787815743|https://cdn.shopify.com/s/files/1/1013/9628/3701/files/aneri009_noor-e-neel-backless-short-kurti.jpg?v=1787809941|https://cdn.shopify.com/s/files/1/1013/9628/3701/files/PUN4242.jpg?v=1787840184|https://cdn.shopify.com/s/files/1/1013/9628/3701/files/PUN4336.jpg?v=1787836076|https://cdn.shopify.com/s/files/1/1013/9628/3701/files/aneri-new-floral-2.jpg?v=1787817296|https://cdn.shopify.com/s/files/1/1013/9628/3701/files/aneri-new-floral-1.jpg?v=1787817296|https://cdn.shopify.com/s/files/1/1013/9628/3701/files/aneri008-2.jpg?v=1787815008|https://cdn.shopify.com/s/files/1/1013/9628/3701/files/aneri007-3.jpg?v=1787815743|https://cdn.shopify.com/s/files/1/1013/9628/3701/files/PUN4202.jpg?v=1787836695|https://cdn.shopify.com/s/files/1/1013/9628/3701/files/PUN4247.jpg?v=1787840184|https://cdn.shopify.com/s/files/1/1013/9628/3701/files/aneri002-2.jpg?v=1787818151|https://cdn.shopify.com/s/files/1/1013/9628/3701/files/aneri-new-floral-3.jpg?v=1787817296" | split: "|" -%}
+      {%- for idx in (0..11) -%}
+        {%- assign look_idx = idx | divided_by: 2 -%}
+        <a class="rw-card{% cycle '', ' alt' %}" href="{{ fb_urls[idx] }}" data-look="{{ look_idx }}">
+          <span class="rw-shot"><img src="{{ fb_imgs[idx] }}" alt="{{ fb_titles[idx] }}" loading="lazy" /></span>
+          <div class="rw-meta">
+            <h3 class="rw-wide">{{ fb_titles[idx] }}</h3>
+            <span>{{ fb_prices[idx] }}</span>
+          </div>
+        </a>
+      {%- endfor -%}
+    {%- endif -%}
+  </aside>
+</section>
+
+<script>
+(()=>{
+  const root=document.getElementById('rw-{{ sid }}');if(!root||root.dataset.ready)return;root.dataset.ready=1;
+  const stage=root.querySelector('.rw-stage'),rail=root.querySelector('.rw-rail'),roll=root.querySelector('.rw-roll');
+  const people=[...root.querySelectorAll('.rw-m')].map(e=>({e,r:+e.dataset.r||.66,f:'',o:''}));
+  const cards=[...rail.querySelectorAll('.rw-card')],N=people.length,PER=+root.dataset.per||2,FIRST=+root.dataset.first||1;
+  if(!N)return;
+  const KX=[1.2,.744,.496,.346,.235,.15,.085],KF=[1.14,.89,.777,.704,.651,.616,.59],KH=[1.18,.832,.574,.436,.334,.258,.19],KB=[0,0,1.5,4,8,12,17],KO=[1,1,1,1,.86,.5,0];
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,wrap=(x,n)=>((x%n)+n)%n,clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+  for(let i=0;i<=N;i++){const b=document.createElement('b');b.textContent=FIRST+i%N;roll.append(b)}
+  let W=0,H=0,base=0,cs=0,side=false,dirty=true,p=0,target=0,last=0;
+  function size(){W=stage.clientWidth;H=stage.clientHeight;base=H*1.2;side=innerWidth<=820;
+    people.forEach(m=>{m.e.style.width=base*m.r+'px';m.e.style.height=base+'px'});
+    cs=side?172:rail.clientHeight/3;cards.forEach(c=>c.style.height=side?'100%':cs+'px');dirty=true}
+  function paint(){
+    people.forEach((m,i)=>{let d=wrap(i-p,N);if(d>N-1)d-=N;
+      const k=clamp(d+1,0,6),a=Math.floor(k),b=Math.min(6,a+1),t=k-a,mix=A=>A[a]+(A[b]-A[a])*t;
+      const h=mix(KH)*H,s=h/base,w=h*m.r,x=mix(KX)*W-w/2,y=mix(KF)*H-h;
+      m.e.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${s.toFixed(4)})`;
+      const f=mix(KB)/s,fs=f<.2?'none':`blur(${f.toFixed(1)}px)`,o=mix(KO).toFixed(3);
+      if(fs!==m.f){m.f=fs;m.e.style.filter=fs}if(o!==m.o){m.o=o;m.e.style.opacity=o}m.e.style.zIndex=100-Math.round(d*10)});
+    const all=cs*cards.length;
+    cards.forEach((c,i)=>{let y=wrap(i*cs-p*PER*cs,all);if(y>all-cs)y-=all;
+      c.style.transform=side?`translate3d(${y.toFixed(1)}px,0,0)`:`translate3d(0,${y.toFixed(1)}px,0)`});
+    roll.style.transform=`translate3d(0,${(-wrap(p,N)*roll.firstChild.offsetHeight).toFixed(1)}px,0)`}
+  function loop(now){const dt=Math.min(50,now-last)||16;last=now;const was=p;
+    p=calm?target:p+(target-p)*(1-Math.exp(-dt*0.0072));if(Math.abs(target-p)<.0004)p=target;
+    if(p!==was||dirty){dirty=false;paint()}requestAnimationFrame(loop)}
+  let down=false,sx=0,st=0,moved=0,wt=0;const PULL=()=>Math.max(150,W*.2);
+  stage.addEventListener('pointerdown',e=>{if(e.target.closest('a'))return;down=true;sx=e.clientX;st=target;moved=0;stage.setPointerCapture(e.pointerId)});
+  stage.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));target=st+dx/PULL()});
+  const up=e=>{if(!down)return;down=false;
+    if(moved<6){const hit=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.classList&&x.classList.contains('rw-m'));
+      if(hit){let d=Math.round(wrap(+hit.dataset.i-target,N));if(d>0&&d<N)target=Math.round(target)+d}}else target=Math.round(target)};
+  stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+  stage.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<Math.abs(e.deltaY)&&!e.shiftKey)return;e.preventDefault();target+=clamp(e.deltaX||e.deltaY,-120,120)/420;clearTimeout(wt);wt=setTimeout(()=>target=Math.round(target),150)},{passive:false});
+  stage.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();target=Math.round(target)+1}if(e.key==='ArrowLeft'){e.preventDefault();target=Math.round(target)-1}});
+  root.querySelector('.rw-shop').addEventListener('click',e=>{e.preventDefault();const look=wrap(Math.round(target),N);const c=cards.find(c=>+c.dataset.look===look);if(c)location.href=c.href});
+  rail.addEventListener('click',e=>{const b=e.target.closest('.rw-add');if(!b)return;e.preventDefault();
+    fetch((window.Shopify&&Shopify.routes?Shopify.routes.root:'/')+'cart/add.js',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:[{id:+b.dataset.v,quantity:1}]})})
+    .then(r=>{if(r.ok){b.classList.add('ok');document.dispatchEvent(new CustomEvent('cart:refresh'));setTimeout(()=>b.classList.remove('ok'),1600)}})});
+  addEventListener('resize',size);size();paint();requestAnimationFrame(loop);
+  if(window.Shopify&&Shopify.designMode)document.addEventListener('shopify:section:load',size);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Runway lookbook",
+  "tag": "div",
+  "class": "section-runway-lookbook",
+  "settings": [
+    {"type":"text","id":"heading","label":"Heading","default":"Summer Utsav 2026"},
+    {"type":"textarea","id":"text","label":"Intro text","default":"Hand-block printed 60×60 pure cotton, made in Jaipur. Cut for long Indian summers and every celebration in between."},
+    {"type":"text","id":"look_label","label":"Look label","default":"Look"},
+    {"type":"number","id":"first_look","label":"First look number","default":1},
+    {"type":"text","id":"shop_label","label":"Shop button text","default":"Shop the look"},
+    {"type":"range","id":"products_per_look","label":"Products per look","min":1,"max":3,"step":1,"default":2},
+    {"type":"range","id":"height","label":"Section height (% of screen)","min":60,"max":100,"step":5,"unit":"%","default":90},
+    {"type":"color_background","id":"bg","label":"Stage background","default":"linear-gradient(90deg, #faf8f5 0%, #f4ede4 38%, #f8f5ef 62%, #ffffff 100%)"},
+    {"type":"color","id":"rail_bg","label":"Product rail background","default":"#faf8f5"},
+    {"type":"color","id":"ink","label":"Text color","default":"#1c231a"}
+  ],
+  "blocks": [
+    {
+      "type": "look",
+      "name": "Look",
+      "settings": [
+        {"type":"image_picker","id":"model","label":"Model photo (full body, plain or transparent background)"},
+        {"type":"product_list","id":"products","label":"Products in this look","limit":3}
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [{"name":"Runway lookbook","blocks":[{"type":"look"},{"type":"look"},{"type":"look"},{"type":"look"}]}]
+}
+{% endschema %}

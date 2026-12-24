@@ -871,6 +871,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   initStoriesSlider();
+  initRunwayLookbook();
 
   // Story Circles
   document.querySelectorAll('.story-item').forEach(item => {
@@ -1116,4 +1117,232 @@ function initStoriesSlider() {
   window.addEventListener('resize', () => {
     populateClones();
   });
+}
+
+
+// ==========================================================================
+// RUNWAY DEPTH LOOKBOOK (Interactive Drag / Swipe / Arrow Keys)
+// ==========================================================================
+function initRunwayLookbook() {
+  const root = document.getElementById('rw-anerii');
+  if (!root || root.dataset.ready) return;
+  if (typeof PRODUCTS_DATA === 'undefined' || !PRODUCTS_DATA.length) return;
+
+  const line = document.getElementById('rwLine');
+  const rail = document.getElementById('rwRail');
+  const stage = root.querySelector('.rw-stage');
+  const roll = root.querySelector('.rw-roll');
+  if (!line || !rail || !stage || !roll) return;
+
+  const looksConfig = [
+    { modelImg: PRODUCTS_DATA.find(p => p.id === 'anerii-007')?.images[0], productIds: ['anerii-007', 'anerii-009'] },
+    { modelImg: PRODUCTS_DATA.find(p => p.id === 'anerii-005')?.images[0], productIds: ['anerii-005', 'anerii-006'] },
+    { modelImg: PRODUCTS_DATA.find(p => p.id === 'anerii-003')?.images[0], productIds: ['anerii-003', 'anerii-001'] },
+    { modelImg: PRODUCTS_DATA.find(p => p.id === 'anerii-008')?.images[0], productIds: ['anerii-008', 'anerii-007'] },
+    { modelImg: PRODUCTS_DATA.find(p => p.id === 'anerii-004')?.images[0], productIds: ['anerii-004', 'anerii-005'] },
+    { modelImg: PRODUCTS_DATA.find(p => p.id === 'anerii-002')?.images[0], productIds: ['anerii-002', 'anerii-003'] }
+  ].filter(l => l.modelImg);
+
+  if (!looksConfig.length) return;
+
+  line.innerHTML = looksConfig.map((look, idx) => `
+    <div class="rw-m" data-i="${idx}" data-r="0.66">
+      <img src="${look.modelImg}" alt="Anerii Runway Look ${idx + 1}" loading="eager" draggable="false" />
+    </div>
+  `).join('');
+
+  let cardIndex = 0;
+  rail.innerHTML = looksConfig.map((look, lookIdx) => {
+    return look.productIds.map(pid => {
+      const prod = PRODUCTS_DATA.find(p => p.id === pid);
+      if (!prod) return '';
+      const altClass = (cardIndex++ % 2 === 1) ? ' alt' : '';
+      return `
+        <a class="rw-card${altClass}" href="#collections" data-look="${lookIdx}" data-product-id="${prod.id}">
+          <span class="rw-shot"><img src="${prod.images[0]}" alt="${prod.title}" loading="lazy" /></span>
+          <div class="rw-meta">
+            <h3 class="rw-wide">${prod.title}</h3>
+            <span>Rs. ${prod.price.toLocaleString('en-IN')}.00</span>
+            <button type="button" class="rw-add" data-product-id="${prod.id}" aria-label="Add ${prod.title} to cart"></button>
+          </div>
+        </a>
+      `;
+    }).join('');
+  }).join('');
+
+  root.dataset.ready = '1';
+
+  const people = [...root.querySelectorAll('.rw-m')].map(e => ({ e, r: +e.dataset.r || 0.66, f: '', o: '' }));
+  const cards = [...rail.querySelectorAll('.rw-card')];
+  const N = people.length;
+  const PER = +root.dataset.per || 2;
+  const FIRST = +root.dataset.first || 1;
+  if (!N) return;
+
+  const KX = [1.2, .744, .496, .346, .235, .15, .085];
+  const KF = [1.14, .89, .777, .704, .651, .616, .59];
+  const KH = [1.18, .832, .574, .436, .334, .258, .19];
+  const KB = [0, 0, 1.5, 4, 8, 12, 17];
+  const KO = [1, 1, 1, 1, .86, .5, 0];
+
+  const calm = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const wrap = (x, n) => ((x % n) + n) % n;
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+
+  for (let i = 0; i <= N; i++) {
+    const b = document.createElement('b');
+    b.textContent = FIRST + (i % N);
+    roll.append(b);
+  }
+
+  let W = 0, H = 0, base = 0, cs = 0, side = false, dirty = true, p = 0, target = 0, last = 0;
+
+  function size() {
+    W = stage.clientWidth;
+    H = stage.clientHeight;
+    base = H * 1.2;
+    side = window.innerWidth <= 820;
+    people.forEach(m => {
+      m.e.style.width = (base * m.r) + 'px';
+      m.e.style.height = base + 'px';
+    });
+    cs = side ? 172 : rail.clientHeight / 3;
+    cards.forEach(c => {
+      c.style.height = side ? '100%' : cs + 'px';
+    });
+    dirty = true;
+  }
+
+  function paint() {
+    people.forEach((m, i) => {
+      let d = wrap(i - p, N);
+      if (d > N - 1) d -= N;
+      const k = clamp(d + 1, 0, 6);
+      const a = Math.floor(k);
+      const b = Math.min(6, a + 1);
+      const t = k - a;
+      const mix = A => A[a] + (A[b] - A[a]) * t;
+      const h = mix(KH) * H;
+      const s = h / base;
+      const w = h * m.r;
+      const x = mix(KX) * W - w / 2;
+      const y = mix(KF) * H - h;
+      m.e.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${s.toFixed(4)})`;
+      const f = mix(KB) / s;
+      const fs = f < 0.2 ? 'none' : `blur(${f.toFixed(1)}px)`;
+      const o = mix(KO).toFixed(3);
+      if (fs !== m.f) { m.f = fs; m.e.style.filter = fs; }
+      if (o !== m.o) { m.o = o; m.e.style.opacity = o; }
+      m.e.style.zIndex = 100 - Math.round(d * 10);
+    });
+
+    const all = cs * cards.length;
+    cards.forEach((c, i) => {
+      let y = wrap(i * cs - p * PER * cs, all);
+      if (y > all - cs) y -= all;
+      c.style.transform = side
+        ? `translate3d(${y.toFixed(1)}px,0,0)`
+        : `translate3d(0,${y.toFixed(1)}px,0)`;
+    });
+
+    if (roll.firstChild) {
+      roll.style.transform = `translate3d(0,${(-wrap(p, N) * roll.firstChild.offsetHeight).toFixed(1)}px,0)`;
+    }
+  }
+
+  function loop(now) {
+    const dt = Math.min(50, now - last) || 16;
+    last = now;
+    const was = p;
+    p = calm ? target : p + (target - p) * (1 - Math.exp(-dt * 0.0072));
+    if (Math.abs(target - p) < 0.0004) p = target;
+    if (p !== was || dirty) {
+      dirty = false;
+      paint();
+    }
+    requestAnimationFrame(loop);
+  }
+
+  let down = false, sx = 0, st = 0, moved = 0, wt = 0;
+  const PULL = () => Math.max(150, W * 0.2);
+
+  stage.addEventListener('pointerdown', e => {
+    if (e.target.closest('a')) return;
+    down = true;
+    sx = e.clientX;
+    st = target;
+    moved = 0;
+    stage.setPointerCapture(e.pointerId);
+  });
+
+  stage.addEventListener('pointermove', e => {
+    if (!down) return;
+    const dx = e.clientX - sx;
+    moved = Math.max(moved, Math.abs(dx));
+    target = st + dx / PULL();
+  });
+
+  const up = e => {
+    if (!down) return;
+    down = false;
+    if (moved < 6) {
+      const hit = document.elementsFromPoint(e.clientX, e.clientY).find(x => x.classList && x.classList.contains('rw-m'));
+      if (hit) {
+        const d = Math.round(wrap(+hit.dataset.i - target, N));
+        if (d > 0 && d < N) target = Math.round(target) + d;
+      }
+    } else {
+      target = Math.round(target);
+    }
+  };
+
+  stage.addEventListener('pointerup', up);
+  stage.addEventListener('pointercancel', up);
+
+  stage.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) < Math.abs(e.deltaY) && !e.shiftKey) return;
+    e.preventDefault();
+    target += clamp(e.deltaX || e.deltaY, -120, 120) / 420;
+    clearTimeout(wt);
+    wt = setTimeout(() => { target = Math.round(target); }, 150);
+  }, { passive: false });
+
+  stage.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); target = Math.round(target) + 1; }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); target = Math.round(target) - 1; }
+  });
+
+  root.querySelector('.rw-shop').addEventListener('click', e => {
+    e.preventDefault();
+    const look = wrap(Math.round(target), N);
+    const c = cards.find(card => +card.dataset.look === look);
+    if (c && c.dataset.productId && typeof openQuickView === 'function') {
+      openQuickView(c.dataset.productId);
+    }
+  });
+
+  rail.addEventListener('click', e => {
+    const b = e.target.closest('.rw-add');
+    if (b) {
+      e.preventDefault();
+      e.stopPropagation();
+      const pid = b.dataset.productId;
+      if (pid && typeof addToCart === 'function') {
+        addToCart(pid, 'M');
+        b.classList.add('ok');
+        setTimeout(() => b.classList.remove('ok'), 1600);
+      }
+      return;
+    }
+    const card = e.target.closest('.rw-card');
+    if (card && card.dataset.productId && typeof openQuickView === 'function') {
+      e.preventDefault();
+      openQuickView(card.dataset.productId);
+    }
+  });
+
+  window.addEventListener('resize', size);
+  size();
+  paint();
+  requestAnimationFrame(loop);
 }

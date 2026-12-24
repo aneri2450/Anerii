@@ -34,6 +34,21 @@
         "products_to_show": 24
       }
     },
+    "runway_lookbook": {
+      "type": "im-runway-lookbook",
+      "settings": {
+        "heading": "Summer Utsav 2026",
+        "text": "Hand-block printed 60×60 pure cotton, made in Jaipur. Cut for long Indian summers and every celebration in between.",
+        "look_label": "Look",
+        "first_look": 1,
+        "shop_label": "Shop the look",
+        "products_per_look": 2,
+        "height": 90,
+        "bg": "linear-gradient(90deg, #faf8f5 0%, #f4ede4 38%, #f8f5ef 62%, #ffffff 100%)",
+        "rail_bg": "#faf8f5",
+        "ink": "#1c231a"
+      }
+    },
     "lookbook_reels": {
       "type": "lookbook-reels",
       "settings": {
@@ -61,6 +76,7 @@
     "hero_video",
     "story_circles",
     "featured_collection",
+    "runway_lookbook",
     "lookbook_reels",
     "reviews_carousel",
     "instagram_feed"
