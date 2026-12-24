@@ -1163,7 +1163,11 @@ function initRunwayLookbook() {
           <span class="rw-shot"><img src="${prod.images[0]}" alt="${prod.title}" loading="lazy" /></span>
           <div class="rw-meta">
             <h3 class="rw-wide">${prod.title}</h3>
-            <span>Rs. ${prod.price.toLocaleString('en-IN')}.00</span>
+            <span class="rw-price-row">
+              <span class="rw-price-now">Rs. ${prod.price.toLocaleString('en-IN')}.00</span>
+              <span class="rw-price-was">Rs. ${prod.originalPrice.toLocaleString('en-IN')}.00</span>
+              <span class="rw-price-off">${prod.discount || '20% OFF'}</span>
+            </span>
             <button type="button" class="rw-add" data-product-id="${prod.id}" aria-label="Add ${prod.title} to cart"></button>
           </div>
         </a>
