@@ -83,7 +83,7 @@
       <!-- Price & Sale Pill -->
       <div class="pehrin-price-row">
         {%- assign display_compare = product.compare_at_price -%}
-        {%- if display_compare <= product.price -%}
+        {%- if display_compare == blank or display_compare <= product.price -%}
           {%- assign display_compare = product.price | times: 100 | divided_by: 80 -%}
         {%- endif -%}
         <span class="pehrin-price-current">{{ product.price | money }}</span>
