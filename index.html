@@ -149,10 +149,14 @@
        ========================================== -->
   <section class="hero-section">
     <div class="hero-video-container">
-      <video id="heroVideo" class="hero-video" autoplay loop muted playsinline preload="auto">
-        <source src="Hero section video.mp4" type="video/mp4" />
-        Your browser does not support the video tag.
-      </video>
+      <video id="heroVideo" class="hero-video" data-desktop-src="assets/hero-desktop-hd.mp4" data-mobile-src="Hero section video.mp4" autoplay loop muted playsinline preload="auto"></video>
+      <script>
+        (function(){
+          var v = document.getElementById('heroVideo');
+          if (!v) return;
+          v.src = window.innerWidth > 768 ? v.dataset.desktopSrc : v.dataset.mobileSrc;
+        })();
+      </script>
       <div class="hero-overlay"></div>
     </div>
 
