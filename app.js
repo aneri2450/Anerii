@@ -431,7 +431,7 @@ function openQuickView(productId) {
       <div style="display:flex; align-items:baseline; gap:8px;">
         <span style="font-size:1.35rem; font-weight:700; color:var(--color-primary);">Rs. ${product.price.toLocaleString('en-IN')}.00</span>
         <span style="font-size:0.95rem; color:var(--color-text-muted); text-decoration:line-through;">Rs. ${product.originalPrice.toLocaleString('en-IN')}.00</span>
-        <span style="font-size:0.8rem; font-weight:700; color:#c93b3b;">${product.discount}</span>
+        <span class="price-discount-pill">${product.discount || '20% OFF'}</span>
       </div>
 
       <p style="font-size:0.86rem; color:var(--color-text-muted); line-height:1.45;">${product.description}</p>
@@ -563,7 +563,7 @@ function renderProducts() {
 
     wrap.innerHTML = `
       <div class="product-card" onclick="openQuickView('${product.id}')">
-        <span class="product-sale-pill">Sale</span>
+        <span class="product-sale-pill">${product.discount || '20% OFF'}</span>
         
         <button class="product-wishlist-btn ${isWishlisted ? 'active' : ''}" 
                 onclick="event.stopPropagation(); toggleWishlist('${product.id}')" 
@@ -582,8 +582,9 @@ function renderProducts() {
           <h3 class="product-title">${product.title}</h3>
           
           <div class="product-pricing">
-            <span class="price-original">Rs. ${product.originalPrice.toLocaleString('en-IN')}.00</span>
             <span class="price-current">Rs. ${product.price.toLocaleString('en-IN')}.00</span>
+            <span class="price-original">Rs. ${product.originalPrice.toLocaleString('en-IN')}.00</span>
+            <span class="price-discount-pill">${product.discount || '20% OFF'}</span>
           </div>
 
           <div class="product-card-btn-row">

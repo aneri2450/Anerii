@@ -42,9 +42,7 @@
 <div class="product-card-wrap" data-category="{{ p_cat }}" data-collection="{{ p_coll }}" data-handle="{{ product_card_product.handle }}" data-tags="{{ tags_l }}">
   <div class="product-card" onclick="window.location.href='{{ product_card_product.url }}'">
     
-    {%- if product_card_product.compare_at_price > product_card_product.price -%}
-      <span class="product-sale-pill">Sale</span>
-    {%- endif -%}
+    <span class="product-sale-pill">20% OFF</span>
 
     <button class="product-wishlist-btn" 
             onclick="event.stopPropagation(); this.classList.toggle('active');" 
@@ -87,10 +85,13 @@
       <h3 class="product-title">{{ product_card_product.title }}</h3>
       
       <div class="product-pricing">
-        {%- if product_card_product.compare_at_price > product_card_product.price -%}
-          <span class="price-original">{{ product_card_product.compare_at_price | money }}</span>
+        {%- assign display_compare = product_card_product.compare_at_price -%}
+        {%- if display_compare <= product_card_product.price -%}
+          {%- assign display_compare = product_card_product.price | times: 100 | divided_by: 80 -%}
         {%- endif -%}
         <span class="price-current">{{ product_card_product.price | money }}</span>
+        <span class="price-original">{{ display_compare | money }}</span>
+        <span class="price-discount-pill">20% OFF</span>
       </div>
 
       <div class="product-card-btn-row" onclick="event.stopPropagation();">

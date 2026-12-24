@@ -82,13 +82,13 @@
       
       <!-- Price & Sale Pill -->
       <div class="pehrin-price-row">
-        {%- if product.compare_at_price > product.price -%}
-          <span class="pehrin-price-original">{{ product.compare_at_price | money }}</span>
+        {%- assign display_compare = product.compare_at_price -%}
+        {%- if display_compare <= product.price -%}
+          {%- assign display_compare = product.price | times: 100 | divided_by: 80 -%}
         {%- endif -%}
         <span class="pehrin-price-current">{{ product.price | money }}</span>
-        {%- if product.compare_at_price > product.price -%}
-          <span class="pehrin-sale-pill">Sale</span>
-        {%- endif -%}
+        <span class="pehrin-price-original">{{ display_compare | money }}</span>
+        <span class="pehrin-sale-pill">20% OFF</span>
       </div>
       <div class="pehrin-tax-note">Taxes included.</div>
 
