@@ -1136,18 +1136,18 @@ function initRunwayLookbook() {
   if (!line || !rail || !stage || !roll) return;
 
   const looksConfig = [
-    { modelImg: PRODUCTS_DATA.find(p => p.id === 'anerii-007')?.images[0], productIds: ['anerii-007', 'anerii-009'] },
-    { modelImg: PRODUCTS_DATA.find(p => p.id === 'anerii-005')?.images[0], productIds: ['anerii-005', 'anerii-006'] },
-    { modelImg: PRODUCTS_DATA.find(p => p.id === 'anerii-003')?.images[0], productIds: ['anerii-003', 'anerii-001'] },
-    { modelImg: PRODUCTS_DATA.find(p => p.id === 'anerii-008')?.images[0], productIds: ['anerii-008', 'anerii-007'] },
-    { modelImg: PRODUCTS_DATA.find(p => p.id === 'anerii-004')?.images[0], productIds: ['anerii-004', 'anerii-005'] },
-    { modelImg: PRODUCTS_DATA.find(p => p.id === 'anerii-002')?.images[0], productIds: ['anerii-002', 'anerii-003'] }
-  ].filter(l => l.modelImg);
+    { modelImg: 'assets/runway-look-1.png', ratio: 0.346, productIds: ['anerii-007', 'anerii-009'] },
+    { modelImg: 'assets/runway-look-2.png', ratio: 0.684, productIds: ['anerii-005', 'anerii-006'] },
+    { modelImg: 'assets/runway-look-3.png', ratio: 0.406, productIds: ['anerii-003', 'anerii-001'] },
+    { modelImg: 'assets/runway-look-4.png', ratio: 0.300, productIds: ['anerii-008', 'anerii-007'] },
+    { modelImg: 'assets/runway-look-5.png', ratio: 0.401, productIds: ['anerii-004', 'anerii-005'] },
+    { modelImg: 'assets/runway-look-6.png', ratio: 0.287, productIds: ['anerii-002', 'anerii-003'] }
+  ];
 
   if (!looksConfig.length) return;
 
   line.innerHTML = looksConfig.map((look, idx) => `
-    <div class="rw-m" data-i="${idx}" data-r="0.66">
+    <div class="rw-m" data-i="${idx}" data-r="${look.ratio}">
       <img src="${look.modelImg}" alt="Anerii Runway Look ${idx + 1}" loading="eager" draggable="false" />
     </div>
   `).join('');

@@ -22,11 +22,11 @@
     {%- assign collection = collections[section.settings.collection] -%}
     {%- if collection != blank and collection.products_count > 0 -%}
       {%- for product in collection.products limit: section.settings.products_to_show -%}
-        {% render 'product-card', product_card_product: product %}
+        {% render 'product-card-v2', product_card_product: product %}
       {%- endfor -%}
     {%- else -%}
       {%- for product in collections.all.products limit: section.settings.products_to_show -%}
-        {% render 'product-card', product_card_product: product %}
+        {% render 'product-card-v2', product_card_product: product %}
       {%- else -%}
         <div style="grid-column: 1 / -1; text-align: center; padding: 40px;">
           <p>No products found in this collection. Add products in Shopify Admin > Products.</p>

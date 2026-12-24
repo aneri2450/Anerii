@@ -21,7 +21,7 @@
 #rw-{{ sid }} .rw-stage:active{cursor:grabbing}
 #rw-{{ sid }} .rw-line{position:absolute;inset:0}
 #rw-{{ sid }} .rw-m{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,filter}
-#rw-{{ sid }} .rw-m img{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:none;pointer-events:none;border-radius:16px}
+#rw-{{ sid }} .rw-m img{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:none;pointer-events:none}
 #rw-{{ sid }} .rw-m:before{content:"";position:absolute;left:8%;right:8%;bottom:-1.6%;height:3.6%;border-radius:50%;background:radial-gradient(closest-side,rgba(28,35,26,.22),transparent)}
 #rw-{{ sid }} .rw-intro{position:absolute;z-index:2;left:clamp(16px,3vw,46px);top:clamp(18px,3vw,36px);width:min(390px,80%);pointer-events:none}
 #rw-{{ sid }} .rw-intro h2{margin:0;font-size:clamp(1.6rem,2.4vw,2.25rem);line-height:1.22;letter-spacing:.02em;color:var(--ink)}
@@ -71,10 +71,12 @@
           {%- endif -%}
         {%- endfor -%}
       {%- else -%}
-        {%- assign fallback_models = "https://cdn.shopify.com/s/files/1/1013/9628/3701/files/aneri007-3.jpg?v=1787815743,https://cdn.shopify.com/s/files/1/1013/9628/3701/files/PUN4247.jpg?v=1787840184,https://cdn.shopify.com/s/files/1/1013/9628/3701/files/aneri-new-floral-3.jpg?v=1787817296,https://cdn.shopify.com/s/files/1/1013/9628/3701/files/aneri008-1.jpg?v=1787815008,https://cdn.shopify.com/s/files/1/1013/9628/3701/files/PUN4197.jpg?v=1787836695,https://cdn.shopify.com/s/files/1/1013/9628/3701/files/aneri002-1.jpg?v=1787818151" | split: "," -%}
-        {%- for img_url in fallback_models -%}
-          <div class="rw-m" data-i="{{ forloop.index0 }}" data-r="0.66">
-            <img src="{{ img_url }}" alt="Anerii Runway Look {{ forloop.index }}" loading="eager" draggable="false" />
+        {%- assign fb_ratios = "0.346,0.684,0.406,0.300,0.401,0.287" | split: "," -%}
+        {%- for n in (1..6) -%}
+          {%- assign idx0 = forloop.index0 -%}
+          {%- assign asset_name = "runway-look-" | append: n | append: ".png" -%}
+          <div class="rw-m" data-i="{{ idx0 }}" data-r="{{ fb_ratios[idx0] }}">
+            <img src="{{ asset_name | asset_url }}" alt="Anerii Runway Look {{ n }}" loading="eager" draggable="false" />
           </div>
         {%- endfor -%}
       {%- endif -%}

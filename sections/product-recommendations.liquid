@@ -7,11 +7,11 @@
   <div class="products-grid">
     {%- if recommendations.performed and recommendations.products_count > 0 -%}
       {%- for product in recommendations.products limit: 4 -%}
-        {% render 'product-card', product_card_product: product %}
+        {% render 'product-card-v2', product_card_product: product %}
       {%- endfor -%}
     {%- else -%}
       {%- for product in collections.all.products limit: 4 -%}
-        {% render 'product-card', product_card_product: product %}
+        {% render 'product-card-v2', product_card_product: product %}
       {%- endfor -%}
     {%- endif -%}
   </div>

@@ -87,7 +87,7 @@
       <div class="product-pricing">
         {%- assign display_compare = product_card_product.compare_at_price -%}
         {%- if display_compare == blank or display_compare <= product_card_product.price -%}
-          {%- assign display_compare = product_card_product.price | times: 100 | divided_by: 80 -%}
+          {%- assign display_compare = product_card_product.price | times: 100 | divided_by: 80.0 | divided_by: 100.0 | round | times: 100 -%}
         {%- endif -%}
         <span class="price-current">{{ product_card_product.price | money }}</span>
         <span class="price-original">{{ display_compare | money }}</span>
