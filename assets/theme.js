@@ -451,9 +451,16 @@ function initStorefrontSyncFix() {
   };
 
   document.querySelectorAll('.product-card-wrap').forEach(wrap => {
-    const handle = (wrap.dataset.handle || '').toLowerCase();
+    let handle = (wrap.dataset.handle || '').toLowerCase();
+    if (!handle) {
+      const addLink = wrap.querySelector('.card-btn-add')?.getAttribute('href') || '';
+      const onclickStr = wrap.querySelector('.product-card')?.getAttribute('onclick') || '';
+      const m = (addLink + ' ' + onclickStr).match(/\/products\/([^'"/?\s]+)/i);
+      if (m) handle = m[1].toLowerCase();
+    }
     const mapped = rgMap[handle];
     if (mapped && assetBase) {
+      wrap.dataset.handle = handle;
       wrap.dataset.collection = 'rang-e-gul';
       wrap.dataset.category = mapped.cat;
       const titleEl = wrap.querySelector('.product-title');
@@ -472,9 +479,9 @@ function initStorefrontSyncFix() {
       }
     }
 
-    // 3. Ensure 20% OFF pill + raised strikethrough price appear on every card
+    // 3. Ensure 20% OFF pill + valid raised strikethrough price (never Rs. 0.00) appear on every card
     const pricing = wrap.querySelector('.product-pricing');
-    if (pricing && !pricing.querySelector('.price-discount-pill')) {
+    if (pricing) {
       const currentEl = pricing.querySelector('.price-current');
       if (currentEl) {
         const rawNum = parseFloat(currentEl.textContent.replace(/[^0-9.]/g, ''));
@@ -482,16 +489,21 @@ function initStorefrontSyncFix() {
           const raised = Math.round(rawNum / 0.8);
           const formatted = 'Rs. ' + raised.toLocaleString('en-IN') + '.00';
           let origEl = pricing.querySelector('.price-original');
+          const origNum = origEl ? parseFloat(origEl.textContent.replace(/[^0-9.]/g, '')) : 0;
           if (!origEl) {
             origEl = document.createElement('span');
             origEl.className = 'price-original';
-            pricing.appendChild(origEl);
+            currentEl.insertAdjacentElement('afterend', origEl);
           }
-          origEl.textContent = formatted;
-          const pill = document.createElement('span');
-          pill.className = 'price-discount-pill';
-          pill.textContent = '20% OFF';
-          pricing.appendChild(pill);
+          if (isNaN(origNum) || origNum <= rawNum) {
+            origEl.textContent = formatted;
+          }
+          if (!pricing.querySelector('.price-discount-pill')) {
+            const pill = document.createElement('span');
+            pill.className = 'price-discount-pill';
+            pill.textContent = '20% OFF';
+            pricing.appendChild(pill);
+          }
         }
       }
     }
