@@ -45,8 +45,8 @@ function filterCategory(cat, shouldScroll = false) {
       match = cardCat === 'kurtis' || combined.includes('kurti') || combined.includes('top') || combined.includes('short') || combined.includes('coral');
     } else if (cat === 'noor-e-neel') {
       match = cardColl === 'noor-e-neel' || combined.includes('noor');
-    } else if (cat === 'rangrez') {
-      match = cardColl === 'rangrez' || combined.includes('rangrez') || combined.includes('rani') || combined.includes('coral');
+    } else if (cat === 'rang-e-gul') {
+      match = cardColl === 'rang-e-gul' || combined.includes('rang-e-gul') || combined.includes('red botanical');
     } else if (cat === 'gulnaaz') {
       match = cardColl === 'gulnaaz' || combined.includes('gulnaaz');
     }
