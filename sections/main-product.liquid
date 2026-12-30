@@ -272,13 +272,13 @@
 <!-- Fullscreen HD Image Zoom Modal (Mobile Pinch-Zoom, Pan & Double-Tap) -->
 <div id="productZoomModal" class="product-zoom-modal" role="dialog" aria-modal="true" aria-label="Product Image Zoom">
   <div class="zoom-modal-header">
-    <span class="zoom-modal-counter" id="modalZoomCounter">1 / {{ product.media.size | default: 1 }}</span>
+    <span class="zoom-modal-counter" id="modalZoomCounter">1 / {{ media_total | default: 1 }}</span>
     <button type="button" class="zoom-modal-close" onclick="closeFullscreenZoom()" aria-label="Close Zoom View">✕</button>
   </div>
   
   <div class="zoom-modal-body" id="zoomModalBody">
     <div class="zoom-modal-viewport" id="zoomModalViewport">
-      <img id="zoomModalImg" class="zoom-modal-img" src="" alt="{{ product.title | escape }}">
+      <img id="zoomModalImg" class="zoom-modal-img" src="" alt="{{ display_title | escape }}">
     </div>
   </div>
   
@@ -291,13 +291,19 @@
 
 <script>
   window.PRODUCT_MEDIA_ITEMS = [
-    {%- for media in product.media -%}
-      "{{ media | image_url: width: 1800 }}"{% unless forloop.last %},{% endunless %}
+    {%- if rg_images != blank -%}
+      {%- for rg_src in rg_images -%}
+        "{{ rg_src }}"{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
     {%- else -%}
-      {%- if product.featured_media != blank -%}
-        "{{ product.featured_media | image_url: width: 1800 }}"
-      {%- endif -%}
-    {%- endfor -%}
+      {%- for media in product.media -%}
+        "{{ media | image_url: width: 1800 }}"{% unless forloop.last %},{% endunless %}
+      {%- else -%}
+        {%- if product.featured_media != blank -%}
+          "{{ product.featured_media | image_url: width: 1800 }}"
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
   ];
 
   let currentModalIndex = 0;
