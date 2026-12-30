@@ -414,3 +414,95 @@ function showShopifyToast(message) {
 }
 window.showShopifyToast = showShopifyToast;
 
+
+// Storefront sync safeguard: ensures Rang-e-Gul products, filter tab, and 20% OFF pricing
+// render on outer collection cards even if Shopify caches product-card.liquid
+function initStorefrontSyncFix() {
+  const themeScript = document.querySelector('script[src*="theme.js"]');
+  const assetBase = themeScript ? themeScript.src.substring(0, themeScript.src.lastIndexOf('/') + 1) : '';
+
+  // 1. Update any stale Rangrez filter tab button to Rang-e-Gul
+  document.querySelectorAll('.filter-tab-btn[data-filter="rangrez"]').forEach(btn => {
+    btn.dataset.filter = 'rang-e-gul';
+    btn.setAttribute('onclick', "if(typeof filterCategory==='function') filterCategory('rang-e-gul')");
+    btn.textContent = 'Rang-e-Gul (Red Floral)';
+  });
+
+  // 2. Map old Rangrez handles on outer product cards to Rang-e-Gul
+  const rgMap = {
+    'rani-printed-kurta-set': {
+      title: 'Rang-e-Gul – A-Line Kurta & Palazzo Set',
+      cat: 'kurta-sets',
+      img1: assetBase + 'rang-e-gul-kurta-1.jpg',
+      img2: assetBase + 'rang-e-gul-kurta-2.jpg'
+    },
+    'rani-printed-cord-set': {
+      title: 'Rang-e-Gul – Printed Shirt & Palazzo Co-ord Set',
+      cat: 'co-ords',
+      img1: assetBase + 'rang-e-gul-coord-1.jpg',
+      img2: assetBase + 'rang-e-gul-coord-2.jpg'
+    },
+    'coral-pink-v-neck-top': {
+      title: 'Rang-e-Gul – Backless Tie-Up Short Kurti',
+      cat: 'kurtis',
+      img1: assetBase + 'rang-e-gul-kurti-1.jpg',
+      img2: assetBase + 'rang-e-gul-kurti-2.jpg'
+    }
+  };
+
+  document.querySelectorAll('.product-card-wrap').forEach(wrap => {
+    const handle = (wrap.dataset.handle || '').toLowerCase();
+    const mapped = rgMap[handle];
+    if (mapped && assetBase) {
+      wrap.dataset.collection = 'rang-e-gul';
+      wrap.dataset.category = mapped.cat;
+      const titleEl = wrap.querySelector('.product-title');
+      if (titleEl) titleEl.textContent = mapped.title;
+      const img1 = wrap.querySelector('.product-img-primary');
+      if (img1) {
+        img1.removeAttribute('srcset');
+        img1.src = mapped.img1;
+        img1.alt = mapped.title;
+      }
+      const img2 = wrap.querySelector('.product-img-hover');
+      if (img2) {
+        img2.removeAttribute('srcset');
+        img2.src = mapped.img2;
+        img2.alt = mapped.title;
+      }
+    }
+
+    // 3. Ensure 20% OFF pill + raised strikethrough price appear on every card
+    const pricing = wrap.querySelector('.product-pricing');
+    if (pricing && !pricing.querySelector('.price-discount-pill')) {
+      const currentEl = pricing.querySelector('.price-current');
+      if (currentEl) {
+        const rawNum = parseFloat(currentEl.textContent.replace(/[^0-9.]/g, ''));
+        if (!isNaN(rawNum) && rawNum > 0) {
+          const raised = Math.round(rawNum / 0.8);
+          const formatted = 'Rs. ' + raised.toLocaleString('en-IN') + '.00';
+          let origEl = pricing.querySelector('.price-original');
+          if (!origEl) {
+            origEl = document.createElement('span');
+            origEl.className = 'price-original';
+            pricing.appendChild(origEl);
+          }
+          origEl.textContent = formatted;
+          const pill = document.createElement('span');
+          pill.className = 'price-discount-pill';
+          pill.textContent = '20% OFF';
+          pricing.appendChild(pill);
+        }
+      }
+    }
+
+    const salePill = wrap.querySelector('.product-sale-pill');
+    if (salePill) salePill.textContent = '20% OFF';
+  });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initStorefrontSyncFix);
+} else {
+  initStorefrontSyncFix();
+}
