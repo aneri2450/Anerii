@@ -431,7 +431,7 @@ function openQuickView(productId) {
       <div style="display:flex; align-items:baseline; gap:8px;">
         <span style="font-size:1.35rem; font-weight:700; color:var(--color-primary);">Rs. ${product.price.toLocaleString('en-IN')}.00</span>
         <span style="font-size:0.95rem; color:var(--color-text-muted); text-decoration:line-through;">Rs. ${product.originalPrice.toLocaleString('en-IN')}.00</span>
-        <span style="font-size:0.8rem; font-weight:700; color:#c93b3b;">${product.discount}</span>
+        <span class="price-discount-pill">${product.discount || '20% OFF'}</span>
       </div>
 
       <p style="font-size:0.86rem; color:var(--color-text-muted); line-height:1.45;">${product.description}</p>
@@ -544,13 +544,15 @@ function renderProducts() {
   grid.innerHTML = '';
 
   const filtered = PRODUCTS_DATA.filter(product => {
-    if (AneriiState.currentFilter === 'all') return true;
-    if (AneriiState.currentFilter === 'co-ords') return product.category === 'co-ords';
-    if (AneriiState.currentFilter === 'kurta-sets') return product.category === 'kurta-sets';
-    if (AneriiState.currentFilter === 'kurtis') return product.category === 'kurtis';
-    if (AneriiState.currentFilter === 'noor-e-neel') return product.collection === 'noor-e-neel';
-    if (AneriiState.currentFilter === 'rangrez') return product.collection === 'rangrez';
-    if (AneriiState.currentFilter === 'gulnaaz') return product.collection === 'gulnaaz';
+    const cat = AneriiState.currentFilter;
+    if (cat === 'all') return true;
+    const combined = `${product.category} ${product.collection} ${product.handle} ${product.title}`.toLowerCase();
+    if (cat === 'co-ords') return product.category === 'co-ords' || combined.includes('cord') || combined.includes('co-ord');
+    if (cat === 'kurta-sets') return product.category === 'kurta-sets' || (combined.includes('kurta') && !combined.includes('short'));
+    if (cat === 'kurtis') return product.category === 'kurtis' || combined.includes('kurti') || combined.includes('top') || combined.includes('short') || combined.includes('coral');
+    if (cat === 'noor-e-neel') return product.collection === 'noor-e-neel' || combined.includes('noor');
+    if (cat === 'rang-e-gul') return product.collection === 'rang-e-gul' || combined.includes('rang-e-gul');
+    if (cat === 'gulnaaz') return product.collection === 'gulnaaz' || combined.includes('gulnaaz');
     return true;
   });
 
@@ -561,7 +563,7 @@ function renderProducts() {
 
     wrap.innerHTML = `
       <div class="product-card" onclick="openQuickView('${product.id}')">
-        <span class="product-sale-pill">Sale</span>
+        <span class="product-sale-pill">${product.discount || '20% OFF'}</span>
         
         <button class="product-wishlist-btn ${isWishlisted ? 'active' : ''}" 
                 onclick="event.stopPropagation(); toggleWishlist('${product.id}')" 
@@ -580,8 +582,9 @@ function renderProducts() {
           <h3 class="product-title">${product.title}</h3>
           
           <div class="product-pricing">
-            <span class="price-original">Rs. ${product.originalPrice.toLocaleString('en-IN')}.00</span>
             <span class="price-current">Rs. ${product.price.toLocaleString('en-IN')}.00</span>
+            <span class="price-original">Rs. ${product.originalPrice.toLocaleString('en-IN')}.00</span>
+            <span class="price-discount-pill">${product.discount || '20% OFF'}</span>
           </div>
 
           <div class="product-card-btn-row">
@@ -616,20 +619,38 @@ function renderReels() {
       <div class="reel-overlay">
         <div class="reel-top-bar">
           <span class="reel-sound-badge">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="sound-icon-svg">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
             </svg>
+            <span class="sound-text">Sound Off</span>
           </span>
-          <span style="font-size: 0.74rem; color: #fff; font-weight:600;">
-            ♥ ${reel.likes}
-          </span>
+          <span class="reel-quality-pill">Pure 60×60</span>
+        </div>
+
+        <div class="reel-center-play">
+          <div class="reel-play-circle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+          </div>
         </div>
 
         <div class="reel-bottom-info">
-          <div class="reel-title">${reel.title}</div>
           <div class="reel-collection">${reel.collectionName}</div>
+          <div class="reel-title">${reel.title}</div>
           <button class="reel-shop-btn" onclick="event.stopPropagation(); openQuickView('${product.id}')">
-            <span>Shop Look • Rs. ${product.price}</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span>Shop This Look • Rs. ${product.price}</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="arrow-svg">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
           </button>
         </div>
       </div>
@@ -850,6 +871,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  initStoriesSlider();
+  initRunwayLookbook();
+
   // Story Circles
   document.querySelectorAll('.story-item').forEach(item => {
     item.addEventListener('click', (e) => {
@@ -1000,3 +1024,330 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 });
+
+
+// ==========================================================================
+// STORIES FULL-SCREEN SLIDER & CONTINUOUS FLOW CONTROLLER
+// ==========================================================================
+window.scrollStoriesTrack = function(direction) {
+  const container = document.getElementById('storiesContainer') || document.querySelector('.stories-container');
+  if (container) {
+    const step = 380;
+    container.scrollBy({ left: direction * step, behavior: 'smooth' });
+  }
+};
+
+function initStoriesSlider() {
+  const container = document.getElementById('storiesContainer') || document.querySelector('.stories-container');
+  if (!container) return;
+
+  const originalItems = Array.from(container.querySelectorAll('.story-item:not([data-clone])'));
+  if (originalItems.length === 0) return;
+
+  function populateClones() {
+    if (window.innerWidth > 768) {
+      container.querySelectorAll('.story-item[data-clone]').forEach(el => el.remove());
+      
+      const singleSetWidth = originalItems.reduce((acc, el) => acc + (el.offsetWidth || 90) + 28, 0);
+      const neededSets = Math.max(2, Math.ceil((window.innerWidth * 2.5) / (singleSetWidth || 700)));
+      
+      for (let s = 1; s <= neededSets; s++) {
+        originalItems.forEach(item => {
+          const clone = item.cloneNode(true);
+          clone.setAttribute('data-clone', 'true');
+          container.appendChild(clone);
+        });
+      }
+    }
+  }
+
+  populateClones();
+
+  // Handle clicks dynamically on any story item (delegated on container)
+  container.addEventListener('click', (e) => {
+    const item = e.target.closest('.story-item');
+    if (!item) return;
+    const story = item.getAttribute('data-story') || (item.getAttribute('onclick') || '').match(/filterCategory\('([^']+)'/)?.[1];
+    if (story && typeof window.filterCategory === 'function') {
+      window.filterCategory(story, true);
+    }
+  });
+
+  // Continuous auto-glide on desktop
+  let isHovered = false;
+  let isDragging = false;
+  let startX = 0;
+  let scrollLeftStart = 0;
+
+  container.addEventListener('mouseenter', () => { isHovered = true; });
+  container.addEventListener('mouseleave', () => { isHovered = false; });
+  container.addEventListener('touchstart', () => { isHovered = true; }, { passive: true });
+  container.addEventListener('touchend', () => { isHovered = false; }, { passive: true });
+
+  // Mouse drag support on desktop
+  container.addEventListener('mousedown', (e) => {
+    isDragging = true;
+    isHovered = true;
+    startX = e.pageX - container.offsetLeft;
+    scrollLeftStart = container.scrollLeft;
+  });
+  window.addEventListener('mouseup', () => {
+    isDragging = false;
+    isHovered = false;
+  });
+  container.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    e.preventDefault();
+    const x = e.pageX - container.offsetLeft;
+    const walk = (x - startX) * 1.5;
+    container.scrollLeft = scrollLeftStart - walk;
+  });
+
+  // Animation frame loop for continuous auto-glide across full screen
+  function glide() {
+    if (!isHovered && !isDragging && window.innerWidth > 768) {
+      container.scrollLeft += 0.8;
+      if (container.scrollLeft >= (container.scrollWidth / 2)) {
+        container.scrollLeft = 0;
+      }
+    }
+    requestAnimationFrame(glide);
+  }
+  requestAnimationFrame(glide);
+
+  window.addEventListener('resize', () => {
+    populateClones();
+  });
+}
+
+
+// ==========================================================================
+// RUNWAY DEPTH LOOKBOOK (Interactive Drag / Swipe / Arrow Keys)
+// ==========================================================================
+function initRunwayLookbook() {
+  const root = document.getElementById('rw-anerii');
+  if (!root || root.dataset.ready) return;
+  if (typeof PRODUCTS_DATA === 'undefined' || !PRODUCTS_DATA.length) return;
+
+  const line = document.getElementById('rwLine');
+  const rail = document.getElementById('rwRail');
+  const stage = root.querySelector('.rw-stage');
+  const roll = root.querySelector('.rw-roll');
+  if (!line || !rail || !stage || !roll) return;
+
+  const looksConfig = [
+    { modelImg: 'assets/runway-look-1.png', ratio: 0.346, productIds: ['anerii-007', 'anerii-009'] },
+    { modelImg: 'assets/runway-look-2.png', ratio: 0.684, productIds: ['anerii-005', 'anerii-006'] },
+    { modelImg: 'assets/runway-look-3.png', ratio: 0.406, productIds: ['anerii-003', 'anerii-001'] },
+    { modelImg: 'assets/runway-look-4.png', ratio: 0.300, productIds: ['anerii-008', 'anerii-007'] },
+    { modelImg: 'assets/runway-look-5.png', ratio: 0.401, productIds: ['anerii-004', 'anerii-005'] },
+    { modelImg: 'assets/runway-look-6.png', ratio: 0.287, productIds: ['anerii-002', 'anerii-003'] }
+  ];
+
+  if (!looksConfig.length) return;
+
+  line.innerHTML = looksConfig.map((look, idx) => `
+    <div class="rw-m" data-i="${idx}" data-r="${look.ratio}">
+      <img src="${look.modelImg}" alt="Anerii Runway Look ${idx + 1}" loading="eager" draggable="false" />
+    </div>
+  `).join('');
+
+  let cardIndex = 0;
+  rail.innerHTML = looksConfig.map((look, lookIdx) => {
+    return look.productIds.map(pid => {
+      const prod = PRODUCTS_DATA.find(p => p.id === pid);
+      if (!prod) return '';
+      const altClass = (cardIndex++ % 2 === 1) ? ' alt' : '';
+      return `
+        <a class="rw-card${altClass}" href="#collections" data-look="${lookIdx}" data-product-id="${prod.id}">
+          <span class="rw-shot"><img src="${prod.images[0]}" alt="${prod.title}" loading="lazy" /></span>
+          <div class="rw-meta">
+            <h3 class="rw-wide">${prod.title}</h3>
+            <span class="rw-price-row">
+              <span class="rw-price-now">Rs. ${prod.price.toLocaleString('en-IN')}.00</span>
+              <span class="rw-price-was">Rs. ${prod.originalPrice.toLocaleString('en-IN')}.00</span>
+              <span class="rw-price-off">${prod.discount || '20% OFF'}</span>
+            </span>
+            <button type="button" class="rw-add" data-product-id="${prod.id}" aria-label="Add ${prod.title} to cart"></button>
+          </div>
+        </a>
+      `;
+    }).join('');
+  }).join('');
+
+  root.dataset.ready = '1';
+
+  const people = [...root.querySelectorAll('.rw-m')].map(e => ({ e, r: +e.dataset.r || 0.66, f: '', o: '' }));
+  const cards = [...rail.querySelectorAll('.rw-card')];
+  const N = people.length;
+  const PER = +root.dataset.per || 2;
+  const FIRST = +root.dataset.first || 1;
+  if (!N) return;
+
+  const KX = [1.2, .744, .496, .346, .235, .15, .085];
+  const KF = [1.14, .89, .777, .704, .651, .616, .59];
+  const KH = [1.18, .832, .574, .436, .334, .258, .19];
+  const KB = [0, 0, 1.5, 4, 8, 12, 17];
+  const KO = [1, 1, 1, 1, .86, .5, 0];
+
+  const calm = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const wrap = (x, n) => ((x % n) + n) % n;
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+
+  for (let i = 0; i <= N; i++) {
+    const b = document.createElement('b');
+    b.textContent = FIRST + (i % N);
+    roll.append(b);
+  }
+
+  let W = 0, H = 0, base = 0, cs = 0, side = false, dirty = true, p = 0, target = 0, last = 0;
+
+  function size() {
+    W = stage.clientWidth;
+    H = stage.clientHeight;
+    base = H * 1.2;
+    side = window.innerWidth <= 820;
+    people.forEach(m => {
+      m.e.style.width = (base * m.r) + 'px';
+      m.e.style.height = base + 'px';
+    });
+    cs = side ? 172 : rail.clientHeight / 3;
+    cards.forEach(c => {
+      c.style.height = side ? '100%' : cs + 'px';
+    });
+    dirty = true;
+  }
+
+  function paint() {
+    people.forEach((m, i) => {
+      let d = wrap(i - p, N);
+      if (d > N - 1) d -= N;
+      const k = clamp(d + 1, 0, 6);
+      const a = Math.floor(k);
+      const b = Math.min(6, a + 1);
+      const t = k - a;
+      const mix = A => A[a] + (A[b] - A[a]) * t;
+      const h = mix(KH) * H;
+      const s = h / base;
+      const w = h * m.r;
+      const x = mix(KX) * W - w / 2;
+      const y = mix(KF) * H - h;
+      m.e.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${s.toFixed(4)})`;
+      const f = mix(KB) / s;
+      const fs = f < 0.2 ? 'none' : `blur(${f.toFixed(1)}px)`;
+      const o = mix(KO).toFixed(3);
+      if (fs !== m.f) { m.f = fs; m.e.style.filter = fs; }
+      if (o !== m.o) { m.o = o; m.e.style.opacity = o; }
+      m.e.style.zIndex = 100 - Math.round(d * 10);
+    });
+
+    const all = cs * cards.length;
+    cards.forEach((c, i) => {
+      let y = wrap(i * cs - p * PER * cs, all);
+      if (y > all - cs) y -= all;
+      c.style.transform = side
+        ? `translate3d(${y.toFixed(1)}px,0,0)`
+        : `translate3d(0,${y.toFixed(1)}px,0)`;
+    });
+
+    if (roll.firstChild) {
+      roll.style.transform = `translate3d(0,${(-wrap(p, N) * roll.firstChild.offsetHeight).toFixed(1)}px,0)`;
+    }
+  }
+
+  function loop(now) {
+    const dt = Math.min(50, now - last) || 16;
+    last = now;
+    const was = p;
+    p = calm ? target : p + (target - p) * (1 - Math.exp(-dt * 0.0072));
+    if (Math.abs(target - p) < 0.0004) p = target;
+    if (p !== was || dirty) {
+      dirty = false;
+      paint();
+    }
+    requestAnimationFrame(loop);
+  }
+
+  let down = false, sx = 0, st = 0, moved = 0, wt = 0;
+  const PULL = () => Math.max(150, W * 0.2);
+
+  stage.addEventListener('pointerdown', e => {
+    if (e.target.closest('a')) return;
+    down = true;
+    sx = e.clientX;
+    st = target;
+    moved = 0;
+    stage.setPointerCapture(e.pointerId);
+  });
+
+  stage.addEventListener('pointermove', e => {
+    if (!down) return;
+    const dx = e.clientX - sx;
+    moved = Math.max(moved, Math.abs(dx));
+    target = st + dx / PULL();
+  });
+
+  const up = e => {
+    if (!down) return;
+    down = false;
+    if (moved < 6) {
+      const hit = document.elementsFromPoint(e.clientX, e.clientY).find(x => x.classList && x.classList.contains('rw-m'));
+      if (hit) {
+        const d = Math.round(wrap(+hit.dataset.i - target, N));
+        if (d > 0 && d < N) target = Math.round(target) + d;
+      }
+    } else {
+      target = Math.round(target);
+    }
+  };
+
+  stage.addEventListener('pointerup', up);
+  stage.addEventListener('pointercancel', up);
+
+  stage.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) < Math.abs(e.deltaY) && !e.shiftKey) return;
+    e.preventDefault();
+    target += clamp(e.deltaX || e.deltaY, -120, 120) / 420;
+    clearTimeout(wt);
+    wt = setTimeout(() => { target = Math.round(target); }, 150);
+  }, { passive: false });
+
+  stage.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); target = Math.round(target) + 1; }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); target = Math.round(target) - 1; }
+  });
+
+  root.querySelector('.rw-shop').addEventListener('click', e => {
+    e.preventDefault();
+    const look = wrap(Math.round(target), N);
+    const c = cards.find(card => +card.dataset.look === look);
+    if (c && c.dataset.productId && typeof openQuickView === 'function') {
+      openQuickView(c.dataset.productId);
+    }
+  });
+
+  rail.addEventListener('click', e => {
+    const b = e.target.closest('.rw-add');
+    if (b) {
+      e.preventDefault();
+      e.stopPropagation();
+      const pid = b.dataset.productId;
+      if (pid && typeof addToCart === 'function') {
+        addToCart(pid, 'M');
+        b.classList.add('ok');
+        setTimeout(() => b.classList.remove('ok'), 1600);
+      }
+      return;
+    }
+    const card = e.target.closest('.rw-card');
+    if (card && card.dataset.productId && typeof openQuickView === 'function') {
+      e.preventDefault();
+      openQuickView(card.dataset.productId);
+    }
+  });
+
+  window.addEventListener('resize', size);
+  size();
+  paint();
+  requestAnimationFrame(loop);
+}

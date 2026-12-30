@@ -1,3 +1,75 @@
+{%- assign p_handle_l = product.handle | downcase -%}
+{%- assign display_title = product.title -%}
+{%- assign display_desc = product.description -%}
+{%- assign rg_images = '' -%}
+{%- if p_handle_l == 'rani-printed-kurta-set' -%}
+  {%- assign display_title = 'Rang-e-Gul – A-Line Kurta & Palazzo Set' -%}
+  {%- assign rg_img_1 = 'rang-e-gul-kurta-1.jpg' | asset_url -%}
+  {%- assign rg_img_2 = 'rang-e-gul-kurta-2.jpg' | asset_url -%}
+  {%- assign rg_images = rg_img_1 | append: '|' | append: rg_img_2 | split: '|' -%}
+  {%- capture display_desc -%}
+    <p>A beautiful blend of delicate florals and effortless style. The Rang-e-Gul set features a striking red botanical print on a crisp white base, paired with a flattering V-neck A-line kurta and matching palazzo pants. Crafted from 60×60 cotton, this set brings together everyday comfort and understated elegance.</p>
+    <p><strong>Product Details</strong></p>
+    <ul>
+      <li>Collection: Rang-e-Gul</li>
+      <li>Product Type: Kurta &amp; Palazzo Set</li>
+      <li>Fabric: 60×60 Cotton</li>
+      <li>Colour: White with Red Print</li>
+      <li>Print: Red Botanical Print</li>
+      <li>Neckline: V-Neck</li>
+      <li>Kurta Silhouette: A-Line</li>
+      <li>Bottom Style: Palazzo</li>
+      <li>Sleeves: 3/4 Sleeves</li>
+      <li>Occasion: Casual Wear</li>
+      <li>Style: Contemporary Everyday Wear</li>
+    </ul>
+    <p>Perfect for casual outings, everyday wear and relaxed gatherings, Rang-e-Gul combines a graceful silhouette with a fresh botanical print. Its coordinated kurta and palazzo set offers an effortlessly stylish look for your everyday wardrobe.</p>
+  {%- endcapture -%}
+{%- elsif p_handle_l == 'rani-printed-cord-set' -%}
+  {%- assign display_title = 'Rang-e-Gul – Printed Shirt & Palazzo Co-ord Set' -%}
+  {%- assign rg_img_1 = 'rang-e-gul-coord-1.jpg' | asset_url -%}
+  {%- assign rg_img_2 = 'rang-e-gul-coord-2.jpg' | asset_url -%}
+  {%- assign rg_images = rg_img_1 | append: '|' | append: rg_img_2 | split: '|' -%}
+  {%- capture display_desc -%}
+    <p>Bring effortless style to your everyday wardrobe with the Rang-e-Gul co-ord set. Featuring a button-down shirt with a classic collar and matching palazzo pants, this set showcases a striking red botanical print on a crisp white base. Crafted from 60×60 cotton, it combines a relaxed silhouette with a contemporary look, making everyday dressing feel easy and stylish.</p>
+    <p><strong>Product Details</strong></p>
+    <ul>
+      <li>Collection: Rang-e-Gul</li>
+      <li>Product Type: Shirt &amp; Palazzo Co-ord Set</li>
+      <li>Fabric: 60×60 Cotton</li>
+      <li>Colour: White with Red Print</li>
+      <li>Print: Red Botanical Print</li>
+      <li>Shirt Style: Button-Down Shirt</li>
+      <li>Collar: Shirt Collar</li>
+      <li>Sleeves: Full Sleeves</li>
+      <li>Bottom Style: Palazzo</li>
+      <li>Occasion: Casual Wear</li>
+      <li>Style: Contemporary Everyday Wear</li>
+    </ul>
+    <p>Designed for casual outings, day trips and relaxed everyday moments, the Rang-e-Gul co-ord set brings together a coordinated print and an easy-to-style silhouette. Wear it as a complete set for a polished look or style the shirt and palazzo separately for more versatile everyday outfits.</p>
+  {%- endcapture -%}
+{%- elsif p_handle_l == 'coral-pink-v-neck-top' -%}
+  {%- assign display_title = 'Rang-e-Gul – Backless Tie-Up Short Kurti' -%}
+  {%- assign rg_img_1 = 'rang-e-gul-kurti-1.jpg' | asset_url -%}
+  {%- assign rg_img_2 = 'rang-e-gul-kurti-2.jpg' | asset_url -%}
+  {%- assign rg_img_3 = 'rang-e-gul-kurti-3.jpg' | asset_url -%}
+  {%- assign rg_img_4 = 'rang-e-gul-kurti-4.jpg' | asset_url -%}
+  {%- assign rg_images = rg_img_1 | append: '|' | append: rg_img_2 | append: '|' | append: rg_img_3 | append: '|' | append: rg_img_4 | split: '|' -%}
+  {%- capture display_desc -%}
+    <p>Crafted from 60×60 cotton, this short kurti features a striking red botanical print on a white base, a flattering V-neckline and a backless design with a delicate neck tie-up detail. Pair it with your favourite jeans for an effortlessly chic casual look.</p>
+    <p><strong>Product Details</strong></p>
+    <ul>
+      <li>Fabric: 60×60 Cotton</li>
+      <li>Colour: White with Red Print</li>
+      <li>Neckline: V-Neck</li>
+      <li>Style: Backless Short Kurti / Top</li>
+      <li>Closure: Neck Tie-Up</li>
+      <li>Occasion: Casual Wear</li>
+      <li>Style It With: Jeans</li>
+    </ul>
+  {%- endcapture -%}
+{%- endif -%}
+
 <div class="product-page-wrapper">
   <div class="product-page-layout">
     
@@ -7,7 +79,20 @@
         <div id="zoomContainer" class="product-zoom-container">
           
           <div class="product-main-slider-track" id="productSliderTrack">
-            {%- for media in product.media -%}
+            {%- if rg_images != blank -%}
+              {%- for rg_src in rg_images -%}
+                <div class="product-slide" data-index="{{ forloop.index0 }}" onclick="handleSlideClick({{ forloop.index0 }})">
+                  <img class="product-zoom-image"
+                       src="{{ rg_src }}" 
+                       alt="{{ display_title | escape }} - Photo {{ forloop.index }}" 
+                       loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                       {% if forloop.first %}fetchpriority="high"{% endif %}
+                       width="800" 
+                       height="1066">
+                </div>
+              {%- endfor -%}
+            {%- else -%}
+              {%- for media in product.media -%}
               <div class="product-slide" data-index="{{ forloop.index0 }}" onclick="handleSlideClick({{ forloop.index0 }})">
                 <img class="product-zoom-image"
                      src="{{ media | image_url: width: 1200 }}" 
@@ -30,6 +115,7 @@
                 </div>
               {%- endif -%}
             {%- endfor -%}
+            {%- endif -%}
           </div>
 
           <!-- Floating Zoom Trigger Button -->
@@ -43,9 +129,11 @@
           </button>
 
           <!-- Mobile Pagination Pill / Badge -->
-          {%- if product.media.size > 1 -%}
+          {%- assign media_total = product.media.size -%}
+          {%- if rg_images != blank -%}{%- assign media_total = rg_images.size -%}{%- endif -%}
+          {%- if media_total > 1 -%}
             <div class="gallery-badge-counter" id="galleryBadgeCounter">
-              <span id="currentSlideNum">1</span> / {{ product.media.size }}
+              <span id="currentSlideNum">1</span> / {{ media_total }}
             </div>
             
             <!-- Navigation Arrow Buttons -->
@@ -60,7 +148,18 @@
       </div>
 
       <!-- Thumbnail Strip -->
-      {%- if product.media.size > 1 -%}
+      {%- if rg_images != blank and rg_images.size > 1 -%}
+        <div class="gallery-thumbs-row" id="galleryThumbsRow">
+          {%- for rg_src in rg_images -%}
+            <img class="thumb-img{% if forloop.first %} active{% endif %}" 
+                 src="{{ rg_src }}" 
+                 alt="{{ display_title | escape }}" 
+                 data-index="{{ forloop.index0 }}"
+                 loading="lazy"
+                 onclick="goToProductSlide({{ forloop.index0 }})">
+          {%- endfor -%}
+        </div>
+      {%- elsif product.media.size > 1 -%}
         <div class="gallery-thumbs-row" id="galleryThumbsRow">
           {%- for media in product.media -%}
             <img class="thumb-img{% if forloop.first %} active{% endif %}" 
@@ -78,17 +177,17 @@
     <div class="product-details-content">
       
       <!-- Product Title -->
-      <h1 class="pehrin-product-title">{{ product.title }}</h1>
+      <h1 class="pehrin-product-title">{{ display_title }}</h1>
       
       <!-- Price & Sale Pill -->
       <div class="pehrin-price-row">
-        {%- if product.compare_at_price > product.price -%}
-          <span class="pehrin-price-original">{{ product.compare_at_price | money }}</span>
+        {%- assign display_compare = product.compare_at_price -%}
+        {%- if display_compare == blank or display_compare <= product.price -%}
+          {%- assign display_compare = product.price | times: 100 | divided_by: 80.0 | divided_by: 100.0 | round | times: 100 -%}
         {%- endif -%}
         <span class="pehrin-price-current">{{ product.price | money }}</span>
-        {%- if product.compare_at_price > product.price -%}
-          <span class="pehrin-sale-pill">Sale</span>
-        {%- endif -%}
+        <span class="pehrin-price-original">{{ display_compare | money }}</span>
+        <span class="pehrin-sale-pill">20% OFF</span>
       </div>
       <div class="pehrin-tax-note">Taxes included.</div>
 
@@ -145,7 +244,7 @@
 
       <!-- Description & Fabric Details -->
       <div class="pehrin-desc-text" style="border-top: 1px solid var(--border-light); padding-top: 16px; margin-top: 12px;">
-        {{ product.description }}
+        {{ display_desc }}
       </div>
 
       <!-- Share Button -->

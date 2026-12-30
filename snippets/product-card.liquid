@@ -1,33 +1,71 @@
 {%- comment -%}
-  Pehrin-Inspired Organic Arch Product Card Snippet
+  Pehrin-Inspired Organic Arch Product Card Snippet (Rang-e-Gul + 20% OFF)
   Usage: {% render 'product-card', product_card_product: product %}
 {%- endcomment -%}
 
 {%- assign title_l = product_card_product.title | downcase -%}
+{%- assign handle_l = product_card_product.handle | downcase -%}
+{%- assign type_l = product_card_product.type | downcase -%}
+{%- assign tags_l = product_card_product.tags | join: ' ' | downcase -%}
+{%- assign combined_meta = title_l | append: ' ' | append: handle_l | append: ' ' | append: type_l | append: ' ' | append: tags_l -%}
+
 {%- assign p_cat = '' -%}
-{%- if title_l contains 'cord' or title_l contains 'co-ord' -%}
+{%- if combined_meta contains 'cord' or combined_meta contains 'co-ord' -%}
   {%- assign p_cat = 'co-ords' -%}
-{%- elsif title_l contains 'kurta set' or title_l contains 'kurta' -%}
+{%- elsif combined_meta contains 'kurta set' or (combined_meta contains 'kurta' and combined_meta contains 'set') -%}
   {%- assign p_cat = 'kurta-sets' -%}
-{%- elsif title_l contains 'kurti' or title_l contains 'top' -%}
+{%- elsif combined_meta contains 'kurti' or combined_meta contains 'top' or combined_meta contains 'short' or combined_meta contains 'coral' -%}
   {%- assign p_cat = 'kurtis' -%}
+{%- elsif combined_meta contains 'kurta' -%}
+  {%- assign p_cat = 'kurta-sets' -%}
 {%- endif -%}
 
 {%- assign p_coll = '' -%}
-{%- if title_l contains 'gulnaaz' -%}
+{%- if combined_meta contains 'gulnaaz' -%}
   {%- assign p_coll = 'gulnaaz' -%}
-{%- elsif title_l contains 'noor-e-neel' or title_l contains 'noor' -%}
+{%- elsif combined_meta contains 'noor-e-neel' or combined_meta contains 'noor' -%}
   {%- assign p_coll = 'noor-e-neel' -%}
-{%- elsif title_l contains 'rangrez' or title_l contains 'rani' or title_l contains 'coral' -%}
-  {%- assign p_coll = 'rangrez' -%}
+{%- elsif combined_meta contains 'rang-e-gul' or combined_meta contains 'red botanical' -%}
+  {%- assign p_coll = 'rang-e-gul' -%}
 {%- endif -%}
 
-<div class="product-card-wrap" data-category="{{ p_cat }}" data-collection="{{ p_coll }}">
+{%- for c in product_card_product.collections -%}
+  {%- assign c_title = c.title | downcase -%}
+  {%- if c_title contains 'rang-e-gul' -%}{%- assign p_coll = 'rang-e-gul' -%}{%- endif -%}
+  {%- if c_title contains 'gulnaaz' -%}{%- assign p_coll = 'gulnaaz' -%}{%- endif -%}
+  {%- if c_title contains 'noor' -%}{%- assign p_coll = 'noor-e-neel' -%}{%- endif -%}
+  {%- if c_title contains 'kurti' or c_title contains 'top' -%}{%- assign p_cat = 'kurtis' -%}{%- endif -%}
+  {%- if c_title contains 'co-ord' or c_title contains 'cord' -%}{%- assign p_cat = 'co-ords' -%}{%- endif -%}
+  {%- if c_title contains 'kurta' -%}{%- assign p_cat = 'kurta-sets' -%}{%- endif -%}
+{%- endfor -%}
+
+{%- assign display_title = product_card_product.title -%}
+{%- assign custom_img_1 = '' -%}
+{%- assign custom_img_2 = '' -%}
+{%- if handle_l == 'rani-printed-kurta-set' -%}
+  {%- assign p_cat = 'kurta-sets' -%}
+  {%- assign p_coll = 'rang-e-gul' -%}
+  {%- assign display_title = 'Rang-e-Gul – A-Line Kurta & Palazzo Set' -%}
+  {%- assign custom_img_1 = 'rang-e-gul-kurta-1.jpg' | asset_url -%}
+  {%- assign custom_img_2 = 'rang-e-gul-kurta-2.jpg' | asset_url -%}
+{%- elsif handle_l == 'rani-printed-cord-set' -%}
+  {%- assign p_cat = 'co-ords' -%}
+  {%- assign p_coll = 'rang-e-gul' -%}
+  {%- assign display_title = 'Rang-e-Gul – Printed Shirt & Palazzo Co-ord Set' -%}
+  {%- assign custom_img_1 = 'rang-e-gul-coord-1.jpg' | asset_url -%}
+  {%- assign custom_img_2 = 'rang-e-gul-coord-2.jpg' | asset_url -%}
+{%- elsif handle_l == 'coral-pink-v-neck-top' -%}
+  {%- assign p_cat = 'kurtis' -%}
+  {%- assign p_coll = 'rang-e-gul' -%}
+  {%- assign display_title = 'Rang-e-Gul – Backless Tie-Up Short Kurti' -%}
+  {%- assign custom_img_1 = 'rang-e-gul-kurti-1.jpg' | asset_url -%}
+  {%- assign custom_img_2 = 'rang-e-gul-kurti-2.jpg' | asset_url -%}
+{%- endif -%}
+
+<div class="product-card-wrap" data-category="{{ p_cat }}" data-collection="{{ p_coll }}" data-handle="{{ product_card_product.handle }}" data-tags="{{ tags_l }}">
   <div class="product-card" onclick="window.location.href='{{ product_card_product.url }}'">
     
-    {%- if product_card_product.compare_at_price > product_card_product.price -%}
-      <span class="product-sale-pill">Sale</span>
-    {%- endif -%}
+    <span class="product-sale-pill">20% OFF</span>
 
     <button class="product-wishlist-btn" 
             onclick="event.stopPropagation(); this.classList.toggle('active');" 
@@ -38,7 +76,24 @@
     </button>
 
     <div class="product-media-wrap">
-      {%- if product_card_product.featured_media != blank -%}
+      {%- if custom_img_1 != blank -%}
+        <img class="product-img-primary" 
+             src="{{ custom_img_1 }}" 
+             alt="{{ display_title | escape }}" 
+             loading="lazy" 
+             decoding="async"
+             width="400" 
+             height="500">
+        {%- if custom_img_2 != blank -%}
+          <img class="product-img-hover" 
+               src="{{ custom_img_2 }}" 
+               alt="{{ display_title | escape }}" 
+               loading="lazy" 
+               decoding="async"
+               width="400" 
+               height="500">
+        {%- endif -%}
+      {%- elsif product_card_product.featured_media != blank -%}
         <img class="product-img-primary" 
              src="{{ product_card_product.featured_media | image_url: width: 500 }}" 
              srcset="{{ product_card_product.featured_media | image_url: width: 360 }} 360w, {{ product_card_product.featured_media | image_url: width: 500 }} 500w, {{ product_card_product.featured_media | image_url: width: 720 }} 720w"
@@ -67,13 +122,16 @@
     </div>
 
     <div class="product-info">
-      <h3 class="product-title">{{ product_card_product.title }}</h3>
+      <h3 class="product-title">{{ display_title }}</h3>
       
       <div class="product-pricing">
-        {%- if product_card_product.compare_at_price > product_card_product.price -%}
-          <span class="price-original">{{ product_card_product.compare_at_price | money }}</span>
+        {%- assign display_compare = product_card_product.compare_at_price -%}
+        {%- if display_compare == blank or display_compare <= product_card_product.price -%}
+          {%- assign display_compare = product_card_product.price | times: 100 | divided_by: 80.0 | divided_by: 100.0 | round | times: 100 -%}
         {%- endif -%}
         <span class="price-current">{{ product_card_product.price | money }}</span>
+        <span class="price-original">{{ display_compare | money }}</span>
+        <span class="price-discount-pill">20% OFF</span>
       </div>
 
       <div class="product-card-btn-row" onclick="event.stopPropagation();">

@@ -1,3 +1,4 @@
+{%- comment -%} Featured Collection & Rang-e-Gul Filter Tabs {%- endcomment -%}
 <section class="section-wrapper" id="collections">
   <div class="section-header-center">
     <span class="section-subtitle">{{ section.settings.subtitle | default: 'PRÊT-À-PORTER 2026' }}</span>
@@ -13,7 +14,7 @@
       <button type="button" class="filter-tab-btn" data-filter="kurta-sets" onclick="if(typeof filterCategory==='function') filterCategory('kurta-sets')">Kurta Sets</button>
       <button type="button" class="filter-tab-btn" data-filter="kurtis" onclick="if(typeof filterCategory==='function') filterCategory('kurtis')">Kurtis & Tops</button>
       <button type="button" class="filter-tab-btn" data-filter="noor-e-neel" onclick="if(typeof filterCategory==='function') filterCategory('noor-e-neel')">Noor-e-Neel (Sky Blue)</button>
-      <button type="button" class="filter-tab-btn" data-filter="rangrez" onclick="if(typeof filterCategory==='function') filterCategory('rangrez')">Rangrez (Rani Pink)</button>
+      <button type="button" class="filter-tab-btn" data-filter="rang-e-gul" onclick="if(typeof filterCategory==='function') filterCategory('rang-e-gul')">Rang-e-Gul (Red Floral)</button>
       <button type="button" class="filter-tab-btn" data-filter="gulnaaz" onclick="if(typeof filterCategory==='function') filterCategory('gulnaaz')">Gulnaaz (Floral)</button>
     </div>
   </div>
@@ -67,9 +68,9 @@
       "type": "range",
       "id": "products_to_show",
       "min": 4,
-      "max": 24,
+      "max": 50,
       "step": 4,
-      "default": 8,
+      "default": 24,
       "label": "Products to show"
     }
   ],
