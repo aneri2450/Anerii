@@ -4394,3 +4394,13 @@ button:active, .btn-primary:active, .btn-secondary-glass:active {
   line-height: 1.25 !important;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6) !important;
 }
+
+
+/* Performance: Defer layout & paint of below-the-fold sections until scrolled near */
+.lookbook-section,
+.reviews-section,
+.instagram-section,
+.site-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 600px;
+}

@@ -76,7 +76,7 @@
           {%- assign idx0 = forloop.index0 -%}
           {%- assign asset_name = "runway-look-" | append: n | append: ".png" -%}
           <div class="rw-m" data-i="{{ idx0 }}" data-r="{{ fb_ratios[idx0] }}">
-            <img src="{{ asset_name | asset_url }}" alt="Anerii Runway Look {{ n }}" loading="eager" draggable="false" />
+            <img src="{{ asset_name | asset_url }}" alt="Anerii Runway Look {{ n }}" loading="{% if n <= 2 %}eager{% else %}lazy{% endif %}" decoding="async" draggable="false" />
           </div>
         {%- endfor -%}
       {%- endif -%}

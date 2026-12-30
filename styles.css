@@ -4782,3 +4782,13 @@ button:active, .btn-primary:active, .btn-secondary-glass:active {
   #rw-anerii .rw-card { width: 172px; height: 100%; padding: 12px; }
   #rw-anerii .rw-meta h3 { letter-spacing: 0.08em; }
 }
+
+
+/* Performance: Defer layout & paint of below-the-fold sections until scrolled near */
+.lookbook-section,
+.reviews-section,
+.instagram-section,
+.site-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 600px;
+}

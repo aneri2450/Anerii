@@ -2,7 +2,7 @@
   <div class="hero-video-container">
     {%- assign desktop_hero_video = 'hero-desktop-hd.mp4' | asset_url -%}
     {%- assign mobile_hero_video = 'hero-mobile-hd.mp4' | asset_url -%}
-    <video id="heroVideoEl" class="hero-video" data-desktop-src="{{ desktop_hero_video }}" data-mobile-src="{{ mobile_hero_video }}" autoplay loop muted playsinline preload="auto"></video>
+    <video id="heroVideoEl" class="hero-video" poster="{{ 'hero-poster.jpg' | asset_url }}" data-desktop-src="{{ desktop_hero_video }}" data-mobile-src="{{ mobile_hero_video }}" autoplay loop muted playsinline preload="metadata"></video>
     <script>
       (function(){
         var v = document.getElementById('heroVideoEl');
