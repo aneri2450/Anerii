@@ -1137,7 +1137,7 @@ function initRunwayLookbook() {
 
   const looksConfig = [
     { modelImg: 'assets/runway-look-1.png', ratio: 0.346, productIds: ['anerii-007', 'anerii-009'] },
-    { modelImg: 'assets/runway-look-2.png', ratio: 0.684, productIds: ['anerii-005', 'anerii-006'] },
+    { modelImg: 'assets/runway-look-2.png', ratio: 0.353, productIds: ['anerii-005', 'anerii-006'] },
     { modelImg: 'assets/runway-look-3.png', ratio: 0.406, productIds: ['anerii-003', 'anerii-001'] },
     { modelImg: 'assets/runway-look-4.png', ratio: 0.300, productIds: ['anerii-008', 'anerii-007'] },
     { modelImg: 'assets/runway-look-5.png', ratio: 0.401, productIds: ['anerii-004', 'anerii-005'] },
