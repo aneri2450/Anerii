@@ -25,13 +25,13 @@
   {%- assign p_coll = 'gulnaaz' -%}
 {%- elsif combined_meta contains 'noor-e-neel' or combined_meta contains 'noor' -%}
   {%- assign p_coll = 'noor-e-neel' -%}
-{%- elsif combined_meta contains 'rangrez' or combined_meta contains 'rani' or combined_meta contains 'coral' -%}
-  {%- assign p_coll = 'rangrez' -%}
+{%- elsif combined_meta contains 'rang-e-gul' or combined_meta contains 'red botanical' -%}
+  {%- assign p_coll = 'rang-e-gul' -%}
 {%- endif -%}
 
 {%- for c in product_card_product.collections -%}
   {%- assign c_title = c.title | downcase -%}
-  {%- if c_title contains 'rangrez' or c_title contains 'rani' or c_title contains 'coral' -%}{%- assign p_coll = 'rangrez' -%}{%- endif -%}
+  {%- if c_title contains 'rang-e-gul' -%}{%- assign p_coll = 'rang-e-gul' -%}{%- endif -%}
   {%- if c_title contains 'gulnaaz' -%}{%- assign p_coll = 'gulnaaz' -%}{%- endif -%}
   {%- if c_title contains 'noor' -%}{%- assign p_coll = 'noor-e-neel' -%}{%- endif -%}
   {%- if c_title contains 'kurti' or c_title contains 'top' -%}{%- assign p_cat = 'kurtis' -%}{%- endif -%}

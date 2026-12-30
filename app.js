@@ -551,7 +551,7 @@ function renderProducts() {
     if (cat === 'kurta-sets') return product.category === 'kurta-sets' || (combined.includes('kurta') && !combined.includes('short'));
     if (cat === 'kurtis') return product.category === 'kurtis' || combined.includes('kurti') || combined.includes('top') || combined.includes('short') || combined.includes('coral');
     if (cat === 'noor-e-neel') return product.collection === 'noor-e-neel' || combined.includes('noor');
-    if (cat === 'rangrez') return product.collection === 'rangrez' || combined.includes('rangrez') || combined.includes('rani') || combined.includes('coral');
+    if (cat === 'rang-e-gul') return product.collection === 'rang-e-gul' || combined.includes('rang-e-gul');
     if (cat === 'gulnaaz') return product.collection === 'gulnaaz' || combined.includes('gulnaaz');
     return true;
   });
