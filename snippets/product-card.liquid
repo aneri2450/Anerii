@@ -39,6 +39,29 @@
   {%- if c_title contains 'kurta' -%}{%- assign p_cat = 'kurta-sets' -%}{%- endif -%}
 {%- endfor -%}
 
+{%- assign display_title = product_card_product.title -%}
+{%- assign custom_img_1 = '' -%}
+{%- assign custom_img_2 = '' -%}
+{%- if handle_l == 'rani-printed-kurta-set' -%}
+  {%- assign p_cat = 'kurta-sets' -%}
+  {%- assign p_coll = 'rang-e-gul' -%}
+  {%- assign display_title = 'Rang-e-Gul – A-Line Kurta & Palazzo Set' -%}
+  {%- assign custom_img_1 = 'rang-e-gul-kurta-1.jpg' | asset_url -%}
+  {%- assign custom_img_2 = 'rang-e-gul-kurta-2.jpg' | asset_url -%}
+{%- elsif handle_l == 'rani-printed-cord-set' -%}
+  {%- assign p_cat = 'co-ords' -%}
+  {%- assign p_coll = 'rang-e-gul' -%}
+  {%- assign display_title = 'Rang-e-Gul – Printed Shirt & Palazzo Co-ord Set' -%}
+  {%- assign custom_img_1 = 'rang-e-gul-coord-1.jpg' | asset_url -%}
+  {%- assign custom_img_2 = 'rang-e-gul-coord-2.jpg' | asset_url -%}
+{%- elsif handle_l == 'coral-pink-v-neck-top' -%}
+  {%- assign p_cat = 'kurtis' -%}
+  {%- assign p_coll = 'rang-e-gul' -%}
+  {%- assign display_title = 'Rang-e-Gul – Backless Tie-Up Short Kurti' -%}
+  {%- assign custom_img_1 = 'rang-e-gul-kurti-1.jpg' | asset_url -%}
+  {%- assign custom_img_2 = 'rang-e-gul-kurti-2.jpg' | asset_url -%}
+{%- endif -%}
+
 <div class="product-card-wrap" data-category="{{ p_cat }}" data-collection="{{ p_coll }}" data-handle="{{ product_card_product.handle }}" data-tags="{{ tags_l }}">
   <div class="product-card" onclick="window.location.href='{{ product_card_product.url }}'">
     
@@ -53,7 +76,24 @@
     </button>
 
     <div class="product-media-wrap">
-      {%- if product_card_product.featured_media != blank -%}
+      {%- if custom_img_1 != blank -%}
+        <img class="product-img-primary" 
+             src="{{ custom_img_1 }}" 
+             alt="{{ display_title | escape }}" 
+             loading="lazy" 
+             decoding="async"
+             width="400" 
+             height="500">
+        {%- if custom_img_2 != blank -%}
+          <img class="product-img-hover" 
+               src="{{ custom_img_2 }}" 
+               alt="{{ display_title | escape }}" 
+               loading="lazy" 
+               decoding="async"
+               width="400" 
+               height="500">
+        {%- endif -%}
+      {%- elsif product_card_product.featured_media != blank -%}
         <img class="product-img-primary" 
              src="{{ product_card_product.featured_media | image_url: width: 500 }}" 
              srcset="{{ product_card_product.featured_media | image_url: width: 360 }} 360w, {{ product_card_product.featured_media | image_url: width: 500 }} 500w, {{ product_card_product.featured_media | image_url: width: 720 }} 720w"
@@ -82,7 +122,7 @@
     </div>
 
     <div class="product-info">
-      <h3 class="product-title">{{ product_card_product.title }}</h3>
+      <h3 class="product-title">{{ display_title }}</h3>
       
       <div class="product-pricing">
         {%- assign display_compare = product_card_product.compare_at_price -%}
