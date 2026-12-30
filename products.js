@@ -120,7 +120,9 @@ const PRODUCTS_DATA = [
     sizes: ["S", "M", "L", "XL", "XXL"],
     images: [
       "assets/rang-e-gul-coord-1.jpg",
-      "assets/rang-e-gul-coord-2.jpg"
+      "assets/rang-e-gul-coord-2.jpg",
+      "assets/rang-e-gul-coord-3.jpg",
+      "assets/rang-e-gul-coord-4.jpg"
     ],
     video: "4.mp4",
     inStock: true
@@ -143,7 +145,10 @@ const PRODUCTS_DATA = [
     sizes: ["S", "M", "L", "XL", "XXL"],
     images: [
       "assets/rang-e-gul-kurta-1.jpg",
-      "assets/rang-e-gul-kurta-2.jpg"
+      "assets/rang-e-gul-kurta-2.jpg",
+      "assets/rang-e-gul-kurta-3.jpg",
+      "assets/rang-e-gul-kurta-4.jpg",
+      "assets/rang-e-gul-kurta-5.jpg"
     ],
     video: "3.mp4",
     inStock: true
